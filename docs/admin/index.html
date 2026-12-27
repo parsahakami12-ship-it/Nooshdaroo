@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111318" />
+  <title>پنل مدیریت | نوشدارو قبل مرگ سهراب</title>
+  <link rel="icon" type="image/png" href="../assets/logo-pishran.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <div id="adminDemoBanner" class="demo-banner"><strong>حالت پیش‌نمایش محلی:</strong> رمز ورود پیش‌فرض <code>admin1234</code> است.</div>
+
+  <!-- صفحه ورود -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand" style="margin-bottom:16px;">
+        <span class="brand-mark">∫</span>
+        <span>پنل مدیریت دوره</span>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink-500);margin-bottom:20px;">
+        برای مدیریت ثبت‌نامی‌ها، تأیید فیش‌ها، لینک کلاس مجازی و اطلاعیه‌ها وارد شوید.
+      </p>
+      <form id="loginForm">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="adminPassword">رمز عبور مدیر</label>
+          <input type="password" id="adminPassword" required placeholder="رمز عبور را وارد کنید" dir="ltr" />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%;">ورود به پنل</button>
+      </form>
+      <div id="loginError" class="alert-box alert-error"></div>
+      <div style="margin-top:18px;font-size:0.82rem;color:var(--ink-500);text-align:center;">
+        <a href="../index.html" style="text-decoration:underline;">بازگشت به صفحه اصلی سامانه</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- محیط اصلی پنل مدیریت -->
+  <div id="adminShell" class="admin-shell">
+    <header class="admin-topbar">
+      <div class="brand">
+        <span class="brand-mark">∫</span>
+        <span>پنل مدیریت — نوشدارو قبل مرگ سهراب</span>
+      </div>
+      <div class="toolbar-group">
+        <a href="../index.html" target="_blank" class="btn btn-outline-light btn-sm">مشاهده سامانه</a>
+        <button type="button" id="refreshBtn" class="btn btn-outline-light btn-sm">به‌روزرسانی</button>
+        <button type="button" id="logoutBtn" class="btn btn-primary btn-sm">خروج</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs">
+      <button class="tab-btn active" data-tab="tab-regs">ثبت‌نامی‌ها و واریزی‌ها</button>
+      <button class="tab-btn" data-tab="tab-class">لینک کلاس و جزوه‌ها</button>
+      <button class="tab-btn" data-tab="tab-ann">اطلاعیه‌ها و تنظیمات</button>
+      <button class="tab-btn" data-tab="tab-email">ویرایش متن ایمیل</button>
+      <button class="tab-btn" data-tab="tab-comments">مدیریت دیدگاه‌ها</button>
+    </nav>
+
+    <main class="admin-main">
+      <!-- تب ۱: ثبت‌نامی‌ها -->
+      <section id="tab-regs" class="tab-pane active">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>کل ثبت‌نامی‌ها</span><strong id="kpiTotal">۰</strong></div>
+          <div class="kpi-card kpi-accent"><span>تأییدشده</span><strong id="kpiApproved" style="color:var(--success);">۰</strong></div>
+          <div class="kpi-card"><span>در انتظار بررسی</span><strong id="kpiPending" style="color:var(--warning);">۰</strong></div>
+          <div class="kpi-card"><span>رد شده</span><strong id="kpiRejected" style="color:var(--danger);">۰</strong></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input type="text" id="searchInput" placeholder="جستجو: نام، کد پیگیری، شماره دانشجویی، دانشگاه..." style="min-width:270px;" />
+            <select id="statusFilter">
+              <option value="all">همه وضعیت‌ها</option>
+              <option value="pending">در انتظار بررسی</option>
+              <option value="approved">تأییدشده</option>
+              <option value="rejected">رد شده</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="exportAllBtn" class="btn btn-outline btn-sm">خروجی اکسل (همه)</button>
+            <button type="button" id="exportApprovedBtn" class="btn btn-primary btn-sm">خروجی اکسل (فقط تأییدشدگان)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>کد پیگیری</th>
+                <th>نام و نام خانوادگی</th>
+                <th>دانشگاه / رشته</th>
+                <th>شماره دانشجویی</th>
+                <th>تماس و ایمیل</th>
+                <th>تاریخ ثبت</th>
+                <th>وضعیت</th>
+                <th>فیش و عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="regsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- تب ۲: لینک کلاس مجازی و جزوه‌ها -->
+      <section id="tab-class" class="tab-pane">
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <h3>تنظیمات لینک کلاس مجازی</h3>
+            <p class="box-desc">این لینک تنها برای دانشجویانی که ثبت‌نام آن‌ها «تأیید» شده است، در بخش پیگیری نمایش داده می‌شود.</p>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="setClassLink">لینک ورود به کلاس مجازی (خالی بگذارید تا پیام انتظار نمایش داده شود)</label>
+              <input type="url" id="setClassLink" placeholder="https://meet.google.com/..." dir="ltr" />
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="setClassNote">متن راهنما یا ساعت شروع نشست</label>
+              <textarea id="setClassNote" rows="3"></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="setGroupLink">لینک گروه دوره (تلگرام / بله / ایتا)</label>
+              <input type="url" id="setGroupLink" placeholder="https://t.me/..." dir="ltr" />
+            </div>
+            <button type="button" id="saveClassBtn" class="btn btn-primary">ذخیره لینک کلاس و گروه</button>
+          </div>
+
+          <div class="admin-card">
+            <h3>جزوه‌ها و فایل‌های پیش‌نیاز (بدون کندی سامانه)</h3>
+            <p class="box-desc">فایل‌ها را در گوگل درایو قرار داده و فقط لینک مستقیم آن‌ها را اینجا ثبت کنید تا سامانه کاملاً سبک بماند.</p>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="resTitle">عنوان جزوه یا فایل</label>
+              <input type="text" id="resTitle" placeholder="مثلاً: جزوه نشست اول - شهود انتگرال" />
+            </div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="resDesc">توضیح کوتاه</label>
+              <input type="text" id="resDesc" placeholder="نسخه PDF سبک + تمرین‌ها" />
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="resUrl">لینک مستقیم فایل</label>
+              <input type="url" id="resUrl" placeholder="https://drive.google.com/..." dir="ltr" />
+            </div>
+            <button type="button" id="addResourceBtn" class="btn btn-dark btn-sm">+ افزودن فایل به لیست</button>
+            <div id="adminResourcesList" class="card-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تب ۳: اطلاعیه‌ها و تنظیمات -->
+      <section id="tab-ann" class="tab-pane">
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <h3>مدیریت اطلاعیه‌های صفحه اصلی</h3>
+            <p class="box-desc">اطلاعیه‌های فعال بلافاصله در نوار بالای سامانه نمایش داده می‌شوند.</p>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="annTitle">عنوان اطلاعیه</label>
+              <input type="text" id="annTitle" placeholder="مثلاً: تغییر ساعت نشست دوم" />
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="annText">متن اطلاعیه</label>
+              <textarea id="annText" rows="3" placeholder="متن کامل اطلاعیه..."></textarea>
+            </div>
+            <button type="button" id="addAnnBtn" class="btn btn-primary btn-sm">+ افزودن اطلاعیه</button>
+            <div id="adminAnnList" class="card-list"></div>
+          </div>
+
+          <div class="admin-card">
+            <h3>تنظیمات عمومی دوره و پرداخت</h3>
+            <div class="switch-row">
+              <input type="checkbox" id="setRegOpen" />
+              <label for="setRegOpen">فرم نام‌نویسی باز باشد</label>
+            </div>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="form-group">
+                <label for="setCapacity">سقف ظرفیت دوره</label>
+                <input type="number" id="setCapacity" min="1" />
+              </div>
+              <div class="form-group">
+                <label for="setSessions">تعداد نشست‌ها (متن نمایشی)</label>
+                <input type="text" id="setSessions" />
+              </div>
+              <div class="form-group">
+                <label for="setTuition">مبلغ شهریه (متن نمایشی)</label>
+                <input type="text" id="setTuition" />
+              </div>
+              <div class="form-group">
+                <label for="setCardNumber">شماره کارت</label>
+                <input type="text" id="setCardNumber" dir="ltr" />
+              </div>
+              <div class="form-group full">
+                <label for="setCardOwner">نام صاحب کارت / توضیح پرداخت</label>
+                <input type="text" id="setCardOwner" />
+              </div>
+            </div>
+            <button type="button" id="saveGeneralBtn" class="btn btn-primary" style="margin-top:16px;">ذخیره تنظیمات عمومی</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- تب ۴: ویرایش متن ایمیل -->
+      <section id="tab-email" class="tab-pane">
+        <div class="admin-card">
+          <h3>ویرایشگر ایمیل خودکار تأیید و رد ثبت‌نام</h3>
+          <div class="placeholder-hint">
+            متغیرهای قابل استفاده در متن ایمیل:
+            <code>{{نام}}</code> ، <code>{{کد_پیگیری}}</code> ، <code>{{شماره_دانشجویی}}</code> ، <code>{{لینک_گروه}}</code> ، <code>{{دلیل}}</code>
+          </div>
+          <div class="switch-row">
+            <input type="checkbox" id="setAutoEmail" />
+            <label for="setAutoEmail">ارسال خودکار ایمیل هنگام تأیید یا رد ثبت‌نام فعال باشد</label>
+          </div>
+
+          <div class="form-grid" style="margin-top:16px;">
+            <div class="form-group full">
+              <label for="setApproveSubj">موضوع ایمیل تأیید ثبت‌نام</label>
+              <input type="text" id="setApproveSubj" />
+            </div>
+            <div class="form-group full">
+              <label for="setApproveBody">متن ایمیل تأیید ثبت‌نام</label>
+              <textarea id="setApproveBody" rows="6"></textarea>
+            </div>
+            <div class="form-group full">
+              <label for="setRejectSubj">موضوع ایمیل رد / نیاز به اصلاح فیش</label>
+              <input type="text" id="setRejectSubj" />
+            </div>
+            <div class="form-group full">
+              <label for="setRejectBody">متن ایمیل رد / نیاز به اصلاح فیش</label>
+              <textarea id="setRejectBody" rows="5"></textarea>
+            </div>
+          </div>
+
+          <button type="button" id="saveEmailBtn" class="btn btn-primary" style="margin-top:18px;">ذخیره قالب‌های ایمیل</button>
+        </div>
+      </section>
+
+      <!-- تب ۵: مدیریت دیدگاه‌ها -->
+      <section id="tab-comments" class="tab-pane">
+        <div class="admin-card">
+          <h3>مدیریت دیدگاه‌های کاربران (با نام مستعار)</h3>
+          <div class="switch-row" style="margin-bottom:16px;">
+            <input type="checkbox" id="setAutoApproveComments" />
+            <label for="setAutoApproveComments">انتشار مستقیم دیدگاه‌ها بدون نیاز به تأیید مدیر</label>
+          </div>
+          <div id="adminCommentsList" class="card-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- مودال پیش‌نمایش فیش واریزی -->
+  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="modalTitle">بررسی فیش واریزی</h3>
+        <button type="button" class="btn-xs" id="closeModalBtn">بستن ✕</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

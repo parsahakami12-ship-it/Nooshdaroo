@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="دوره مجازی «نوشدارو قبل مرگ سهراب» — درک شهودی، هندسی و فیزیکی مشتق، دیفرانسیل و انتگرال ویژه نودانشجویان مهندسی" />
+  <meta name="theme-color" content="#111318" />
+  <title>نوشدارو قبل مرگ سهراب | دوره مفهومی مشتق و انتگرال برای مهندسان</title>
+  <link rel="icon" type="image/png" href="assets/logo-pishran.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+
+  <div id="demoBanner" class="demo-banner">
+    <strong>حالت پیش‌نمایش محلی فعال است:</strong> داده‌ها موقتاً روی مرورگر خودتان ذخیره می‌شوند. برای اتصال به Google Sheets، نشانی Web App را در <code>docs/js/config.js</code> وارد کنید.
+  </div>
+
+  <!-- هدر -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">∫</span>
+        <span>نوشدارو قبل مرگ سهراب</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="#lab">آزمایشگاه زنده</a>
+        <a href="#syllabus">سرفصل‌ها</a>
+        <a href="#portal" data-open-tab="pane-register">نام‌نویسی</a>
+        <a href="#portal" data-open-tab="pane-track">پیگیری و لینک کلاس</a>
+        <a href="#comments">دیدگاه‌ها</a>
+      </nav>
+      <div class="header-cta-wrap">
+        <span class="header-cap-pill">
+          <span class="dot"></span>
+          <span>ظرفیت باقی‌مانده: <strong id="headerRemaining">—</strong></span>
+        </span>
+        <a href="#portal" data-open-tab="pane-register" class="btn btn-dark btn-sm">ثبت‌نام در دوره</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <!-- منوی موبایل -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-drawer-links" aria-label="ناوبری موبایل">
+        <a href="#lab">آزمایشگاه زنده مشتق و انتگرال</a>
+        <a href="#syllabus">سرفصل‌های دوره</a>
+        <a href="#portal" data-open-tab="pane-register">نام‌نویسی و ارسال فیش</a>
+        <a href="#portal" data-open-tab="pane-track">پیگیری وضعیت و لینک کلاس</a>
+        <a href="#comments">دیدگاه دانشجویان</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- بخش قهرمان (Hero تمام‌عرض با تصویر سه‌بعدی ارسالی) -->
+  <section class="hero">
+    <div class="hero-bg-art" aria-hidden="true"></div>
+    <div class="hero-bg-fade" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <span class="line-bar"></span>
+          <span>دوره مجازی نودانشجویان مهندسی • شهود فیزیکی و هندسی انتگرال</span>
+        </div>
+
+        <h1>
+          نوشدارو<br />
+          <span class="orange-word">قبل مرگ سهراب</span>
+        </h1>
+
+        <p class="hero-lead">
+          پیش از آنکه درس‌های ریاضی ۱ و فیزیک ۱ غافلگیرتان کنند، <strong>معنای واقعی مشتق، دیفرانسیل، مساحت زیر نمودار و حجم‌های دورانی</strong> را از پایه و بدون حفظ‌کردنِ کورکورانهٔ فرمول‌ها می‌سازیم.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#portal" data-open-tab="pane-register" class="btn btn-primary">نام‌نویسی در دوره ←</a>
+          <a href="#portal" data-open-tab="pane-track" class="btn btn-outline">پیگیری وضعیت و لینک کلاس</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span>ساختار برگزاری</span>
+            <strong id="heroSessions">۴ نشست تعاملی</strong>
+          </div>
+          <div class="hero-metric">
+            <span>شهریه کل دوره</span>
+            <strong id="heroTuition">۱۵۰٬۰۰۰ تومان</strong>
+          </div>
+          <div class="hero-metric">
+            <span>تأییدشدگان / ظرفیت</span>
+            <strong><span id="heroApproved">۰</span> از <span id="heroCapacity">۵۰</span> نفر</strong>
+          </div>
+        </div>
+
+        <div class="hero-mobile-art">
+          <img src="assets/hero-calculus.jpg" alt="نمایش سه‌بعدی انتگرال، مشتق، مخروط و کره" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نوار اطلاعیه‌های زنده -->
+  <section class="announcements-strip" id="announcementsSection">
+    <div class="container">
+      <div class="kicker" style="margin-bottom:10px;">
+        <span class="code">[ LIVE ]</span>
+        <span>اطلاعیه‌های زنده دوره</span>
+      </div>
+      <div id="announcementsList" class="announcements-grid"></div>
+    </div>
+  </section>
+
+  <!-- بخش ۰۱: آزمایشگاه زنده مشتق و انتگرال -->
+  <section class="lab-section" id="lab">
+    <div class="container lab-grid reveal">
+      <div>
+        <div class="kicker on-dark">
+          <span class="code">01 // INTERACTIVE LAB</span>
+          <span>شهود زنده پیش از ثبت‌نام</span>
+        </div>
+        <h2 class="lab-title">
+          انتگرال را <span>ببینید</span>،<br />نه اینکه فقط حفظ کنید.
+        </h2>
+        <p class="lab-desc">
+          اسلایدر زیر را حرکت دهید و ببینید چطور وقتی عرض مستطیل‌ها (<i style="font-family:var(--font-math);">Δx</i>) کوچک‌تر و تعدادشان بیشتر می‌شود، مجموع مساحت‌ها دقیقاً به سطح زیر نمودار همگرا می‌گردد—و چگونه خط مماس نارنجی نرخ تغییر لحظه‌ای را در هر نقطه نشان می‌دهد.
+        </p>
+
+        <div class="lab-controls">
+          <div class="slider-block">
+            <label for="riemannSlider">
+              <span>تعداد مستطیل‌های ریمان (دقت انتگرال)</span>
+              <span class="val" id="riemannVal">n = 12</span>
+            </label>
+            <input type="range" id="riemannSlider" min="4" max="60" value="12" />
+          </div>
+
+          <div class="slider-block">
+            <label for="tangentSlider">
+              <span>موقعیت نقطه مماس روی منحنی (مشتق)</span>
+              <span class="val" id="tangentVal">x₀ = 2.4</span>
+            </label>
+            <input type="range" id="tangentSlider" min="10" max="50" value="24" />
+          </div>
+
+          <div class="lab-readouts">
+            <div class="readout-box">
+              <small>مساحت تقریبی (ریمان)</small>
+              <strong class="orange" id="areaApprox">—</strong>
+            </div>
+            <div class="readout-box">
+              <small>مساحت دقیق ∫ f(x)dx</small>
+              <strong id="areaExact">—</strong>
+            </div>
+            <div class="readout-box">
+              <small>شیب مماس f'(x₀)</small>
+              <strong id="slopeReadout">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <div class="canvas-topbar">
+          <span>آزمایشگاه زنده: تابع نمونه در فیزیک حرکت</span>
+          <span class="mono">f(x) = 0.22x³ - 1.5x² + 2.8x + 1.2</span>
+        </div>
+        <canvas id="calculusCanvas" width="640" height="390" aria-label="نمودار تعاملی مشتق و جمع ریمانی"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش ۰۲: نقشه راه سه‌گامه -->
+  <section class="section-light" id="syllabus">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">
+            <span class="code">02 // SYLLABUS</span>
+            <span>نقشه راه آموزشی دوره</span>
+          </div>
+          <h2 class="section-title">از شیب خط مماس تا حجم مخروط و کره</h2>
+        </div>
+        <p class="section-sub">
+          سه گام پیوسته که پیوند میان نمودارهای ریاضی و پدیده‌های واقعی فیزیک مهندسی را یک‌بار برای همیشه شفاف می‌کند.
+        </p>
+      </div>
+
+      <div class="syllabus-rows reveal">
+        <!-- گام ۱ -->
+        <article class="syllabus-row">
+          <div class="syllabus-index">01</div>
+          <div class="syllabus-body">
+            <h3>مشتق، دیفرانسیل و نرخ تغییر لحظه‌ای</h3>
+            <p>
+              چرا مشتق یعنی «بزرگ‌نمایی بی‌نهایت روی یک منحنی»؟ معنای هندسی خط مماس و مثلث دیفرانسیل (<i style="font-family:var(--font-math);">dx, dy</i>) در سرعت لحظه‌ای، شتاب و تقریب خطی مسائل مهندسی.
+            </p>
+            <div class="pill-tags">
+              <span>خط مماس</span>
+              <span>مثلث دیفرانسیل</span>
+              <span>سرعت و شتاب</span>
+            </div>
+          </div>
+          <div class="syllabus-mini-svg">
+            <svg viewBox="0 0 260 108" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="16" y1="92" x2="244" y2="92" stroke="#111318" stroke-width="1.1"/>
+              <line x1="26" y1="12" x2="26" y2="98" stroke="#111318" stroke-width="1.1"/>
+              <path d="M 32 86 Q 124 82, 228 18" fill="none" stroke="#111318" stroke-width="2.1"/>
+              <line x1="80" y1="86" x2="212" y2="26" stroke="#ff4d00" stroke-width="2"/>
+              <circle cx="146" cy="56" r="4.5" fill="#ff4d00" stroke="#fff" stroke-width="1.5"/>
+              <polyline points="146,56 190,56 190,36" fill="none" stroke="#111318" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <text x="164" y="68" fill="#111318" font-size="10.5" font-family="serif" font-style="italic">dx</text>
+              <text x="195" y="49" fill="#111318" font-size="10.5" font-family="serif" font-style="italic">dy</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- گام ۲ -->
+        <article class="syllabus-row">
+          <div class="syllabus-index">02</div>
+          <div class="syllabus-body">
+            <h3>مفهوم انتگرال، جمع ریمانی و مساحت زیر نمودار</h3>
+            <p>
+              چگونه مساحت زیر نمودار نیرو-جابه‌جایی به «کار» و مساحت زیر نمودار سرعت-زمان به «جابه‌جایی» تبدیل می‌شود؟ درک شهودی قضیه اساسی حسابان بدون پیچیدگی اضافه.
+            </p>
+            <div class="pill-tags">
+              <span>جمع ریمانی</span>
+              <span>مساحت زیر نمودار</span>
+              <span>کار و تکانه در فیزیک</span>
+            </div>
+          </div>
+          <div class="syllabus-mini-svg">
+            <svg viewBox="0 0 260 108" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="16" y1="92" x2="244" y2="92" stroke="#111318" stroke-width="1.1"/>
+              <g fill="rgba(255,77,0,0.28)" stroke="#ff4d00" stroke-width="1">
+                <rect x="40" y="66" width="22" height="26"/>
+                <rect x="62" y="46" width="22" height="46"/>
+                <rect x="84" y="30" width="22" height="62"/>
+                <rect x="106" y="25" width="22" height="67"/>
+                <rect x="128" y="32" width="22" height="60"/>
+                <rect x="150" y="46" width="22" height="46"/>
+                <rect x="172" y="62" width="22" height="30"/>
+                <rect x="194" y="72" width="22" height="20"/>
+              </g>
+              <path d="M 30 80 C 80 18, 140 16, 228 80" fill="none" stroke="#111318" stroke-width="2.1"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- گام ۳ -->
+        <article class="syllabus-row">
+          <div class="syllabus-index">03</div>
+          <div class="syllabus-body">
+            <h3>نتایج انتگرال: ساخت حجم مخروط، کره و احجام دورانی</h3>
+            <p>
+              چرا ضریب حجم مخروط دقیقاً ۱/۳ و ضریب کره ۴/۳ است؟ برش زدن اجسام به دیسک‌های بی‌نهایت نازک و استخراج زندهٔ فرمول‌های هندسه و مکانیک از صفر.
+            </p>
+            <div class="pill-tags">
+              <span>حجم مخروط (⅓ πr²h)</span>
+              <span>حجم کره (⁴⁄₃ πr³)</span>
+              <span>روش برش دیسکی</span>
+            </div>
+          </div>
+          <div class="syllabus-mini-svg">
+            <svg viewBox="0 0 260 108" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="72,14 30,86 114,86" fill="none" stroke="#111318" stroke-width="1.5"/>
+              <ellipse cx="72" cy="86" rx="42" ry="9" fill="rgba(255,77,0,0.16)" stroke="#ff4d00" stroke-width="1.1"/>
+              <ellipse cx="72" cy="64" rx="29" ry="6.5" fill="rgba(255,77,0,0.26)" stroke="#ff4d00" stroke-width="1.1"/>
+              <ellipse cx="72" cy="42" rx="16" ry="4" fill="rgba(255,77,0,0.36)" stroke="#ff4d00" stroke-width="1.1"/>
+              <circle cx="190" cy="52" r="35" fill="none" stroke="#111318" stroke-width="1.5"/>
+              <ellipse cx="190" cy="52" rx="35" ry="10" fill="rgba(255,77,0,0.24)" stroke="#ff4d00" stroke-width="1.2"/>
+              <ellipse cx="190" cy="34" rx="29" ry="7" fill="none" stroke="#ff4d00" stroke-width="1" stroke-dasharray="3 2"/>
+              <ellipse cx="190" cy="70" rx="29" ry="7" fill="none" stroke="#ff4d00" stroke-width="1" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش ۰۳: درگاه یکپارچه ثبت‌نام و پیگیری -->
+  <section class="section-soft" id="portal">
+    <div class="container">
+      <div class="section-head reveal" style="justify-content:center;text-align:center;">
+        <div>
+          <div class="kicker">
+            <span class="code">03 // PORTAL</span>
+            <span>درگاه پذیرش و پیگیری</span>
+          </div>
+          <h2 class="section-title">نام‌نویسی، پیگیری و محل دریافت لینک کلاس</h2>
+        </div>
+      </div>
+
+      <div class="portal-shell reveal">
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab-btn active" role="tab" aria-selected="true" data-portal-tab="pane-register">
+            <span class="num">01</span>
+            <span>نام‌نویسی و ارسال فیش</span>
+          </button>
+          <button type="button" class="portal-tab-btn" role="tab" aria-selected="false" data-portal-tab="pane-track">
+            <span class="num">02</span>
+            <span>پیگیری وضعیت، جزوه‌ها و لینک کلاس</span>
+          </button>
+        </div>
+
+        <!-- تب ۱: فرم ثبت‌نام -->
+        <div id="pane-register" class="portal-pane active" role="tabpanel">
+          <div class="payment-bar">
+            <div>
+              <small>شهریه کل دوره</small>
+              <strong id="formTuition" style="font-size:1.05rem;">۱۵۰٬۰۰۰ تومان</strong>
+            </div>
+            <div>
+              <small>شماره کارت جهت واریز</small>
+              <div class="card-copy-row">
+                <span class="card-num" id="formCardNumber">۶۰۳۷-۹۹۷۵-۰۰۰۰-۱۲۳۴</span>
+                <button type="button" id="copyCardBtn" class="btn-copy-inline" title="کپی شماره کارت">کپی</button>
+              </div>
+              <small id="formCardOwner">به نام برگزارکننده دوره</small>
+            </div>
+          </div>
+
+          <div id="regClosedNotice" class="alert-box alert-error">
+            نام‌نویسی در حال حاضر بسته شده یا ظرفیت دوره تکمیل گردیده است.
+          </div>
+
+          <form id="registerForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">نام و نام خانوادگی *</label>
+                <input type="text" id="fullName" required placeholder="مثلاً: علی رضایی" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="university">دانشگاه *</label>
+                <input type="text" id="university" required placeholder="مثلاً: دانشگاه زنجان" />
+              </div>
+              <div class="form-group">
+                <label for="studentId">شماره دانشجویی *</label>
+                <input type="text" id="studentId" required placeholder="مثلاً: 40512345" dir="ltr" />
+              </div>
+              <div class="form-group">
+                <label for="major">رشته تحصیلی *</label>
+                <input type="text" id="major" required placeholder="مثلاً: مهندسی مکانیک" />
+              </div>
+              <div class="form-group">
+                <label for="phone">شماره تماس *</label>
+                <input type="tel" id="phone" required placeholder="09123456789" dir="ltr" autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="email">نشانی ایمیل *</label>
+                <input type="email" id="email" required placeholder="student@example.com" dir="ltr" autocomplete="email" />
+              </div>
+              <div class="form-group full">
+                <label>تصویر فیش واریزی *</label>
+                <label class="file-drop" for="receiptFile">
+                  <input type="file" id="receiptFile" accept="image/*" />
+                  <div id="fileDropText">تصویر فیش واریزی را اینجا بکشید و رها کنید یا کلیک کنید (JPG / PNG — حداکثر ۸ مگابایت)</div>
+                  <img id="receiptPreview" class="file-preview-thumb" alt="پیش‌نمایش فیش واریزی" />
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-top:22px;">
+              <button type="submit" id="registerBtn" class="btn btn-primary" style="width:100%;">
+                ثبت نهایی و دریافت کد پیگیری
+              </button>
+            </div>
+          </form>
+
+          <div id="registerSuccess" class="alert-box alert-success"></div>
+          <div id="registerError" class="alert-box alert-error"></div>
+        </div>
+
+        <!-- تب ۲: پیگیری وضعیت، محل دریافت لینک کلاس و جزوه‌ها -->
+        <div id="pane-track" class="portal-pane" role="tabpanel">
+          <p style="font-size:0.92rem;color:var(--ink-500);margin-bottom:20px;">
+            کد پیگیری یا شماره دانشجویی خود را وارد کنید تا وضعیت تأیید فیش، <strong>محل دریافت لینک کلاس مجازی</strong> و <strong>جزوه‌های پیش‌نیاز</strong> برای شما نمایش داده شود.
+          </p>
+
+          <form id="trackForm" class="track-search-row">
+            <div class="form-group">
+              <label for="trackQuery">کد پیگیری یا شماره دانشجویی</label>
+              <input type="text" id="trackQuery" required placeholder="مثلاً: NSH-10421 یا 40510234" dir="ltr" />
+            </div>
+            <button type="submit" id="trackBtn" class="btn btn-dark">استعلام وضعیت</button>
+          </form>
+
+          <div id="trackError" class="alert-box alert-error"></div>
+          <div id="trackResult" class="track-result"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش ۰۴: دیدگاه‌ها با نام مستعار -->
+  <section class="section-light" id="comments">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">
+            <span class="code">04 // VOICES</span>
+            <span>دیدگاه دانشجویان</span>
+          </div>
+          <h2 class="section-title">نظرات و تجربه‌ها با نام مستعار</h2>
+        </div>
+        <p class="section-sub">
+          دیدگاه یا تجربه خود را دربارهٔ مفاهیم انتگرال با یک نام مستعار بنویسید تا در صفحه اصلی نمایش داده شود.
+        </p>
+      </div>
+
+      <div class="comments-grid-wrap reveal">
+        <div id="commentsList" class="comments-list"></div>
+
+        <div class="comment-form-card">
+          <h3>ثبت دیدگاه جدید</h3>
+          <p style="font-size:0.86rem;color:var(--ink-500);margin-bottom:18px;">
+            نیازی به نام واقعی نیست؛ تنها یک نام مستعار انتخاب کنید.
+          </p>
+          <form id="commentForm">
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="commentAlias">نام مستعار *</label>
+              <input type="text" id="commentAlias" required maxlength="40" placeholder="مثلاً: مهندسِ ترم‌اولی" />
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="commentText">متن دیدگاه *</label>
+              <textarea id="commentText" rows="4" required maxlength="450" placeholder="نظر یا تجربه خود را بنویسید..."></textarea>
+            </div>
+            <button type="submit" id="commentBtn" class="btn btn-dark" style="width:100%;">ارسال دیدگاه</button>
+          </form>
+          <div id="commentFeedback" class="alert-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer class="site-footer">
+    <div class="footer-wedge"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="brand">
+            <span class="brand-mark">∫</span>
+            <span>نوشدارو قبل مرگ سهراب</span>
+          </div>
+          <p class="footer-tagline">
+            دوره مفهومی مشتق، دیفرانسیل و انتگرال ویژه نودانشجویان مهندسی
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="لینک‌های فوتر">
+          <a href="#lab">آزمایشگاه زنده</a>
+          <a href="#syllabus">سرفصل‌ها</a>
+          <a href="#portal" data-open-tab="pane-register">نام‌نویسی</a>
+          <a href="#portal" data-open-tab="pane-track">پیگیری و لینک کلاس</a>
+          <a href="admin/index.html">ورود به پنل مدیریت</a>
+        </nav>
+
+        <!-- نشان رسمی پیشران در حاشیه انتهای سامانه -->
+        <div class="footer-organizer">
+          <div class="organizer-meta">
+            <span class="organizer-kicker">ORGANIZER // PISHRAN</span>
+            <strong>برگزارکننده: مجموعه پیشران</strong>
+          </div>
+          <div class="organizer-logo-badge">
+            <img src="assets/logo-pishran.png" alt="لوگوی مجموعه پیشران" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>تمامی حقوق دوره «نوشدارو قبل مرگ سهراب» محفوظ است.</span>
+        <span class="footer-bottom-code">FIG. END // PISHRAN ENGINEERING</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
